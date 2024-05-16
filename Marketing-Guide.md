@@ -10,6 +10,6 @@
 
 ## Places where I advertise
 
-* https://twitter.com/chrisknyfe_
+* [Chrisknyfe's twitter](https://twitter.com/chrisknyfe_)
 
 ## Creating Content - screenshots
