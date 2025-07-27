@@ -1,0 +1,3 @@
+Here is documentation for the FI game codebase. It may contain module-level documentation, though I would prefer this kind of documentation to take the form of doc comments. It will contain high-level documents explaining the architecture of the game and the interactions between modules.
+
+My future self, and any future contributors, are the intended audience. Let this be a guide to get you started reading the codebase. It might not be perfectly up to date, but this wiki will at least give you some insight into how I think. Do not expect perfection - this is a hobby project, but more than that Flying Islands is my zen garden. I come here to rake the gravel and trim the banzai tree.
