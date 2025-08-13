@@ -24,12 +24,12 @@ On the client:
 * I need to refactor Inventory.notify_changed, I can return early if this function emits all_slots_changed.
 * Inventory emits 'slots_changed' signal with LOCAL
 * ==> HotbarViewer updates the specific slot locally
-* in parallel ==> InventorySync._on_slots_changed responds only to LOCAL changes
+* in parallel ==> InventorySync._on_slots_changed responds only to LOCAL changes  [PICKLER GOES HERE]
 * calls slots_sync.request on the client
 * slots_sync emits approved on the server and "everyone else"
 
 On the server and "everyone else" (all other clients that aren't the originating client)
-* ==> InventorySync._on_slots_sync_approved() deserializes the stuff then marks specific slots changed with InventorySlot.mark_changed()
+* ==> InventorySync._on_slots_sync_approved() deserializes the stuff then marks specific slots changed with InventorySlot.mark_changed() [PICKLER GOES HERE]
 * calls Inventory.notify_changed(REMOTE)
 * Inventory emits 'slots_changed' signal with REMOTE
 * ==> HotbarViewer updates the specific slot locally
