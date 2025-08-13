@@ -12,3 +12,26 @@ Spirit has:
 Pawn has:
 * inventory member, which contains the original PawnInventory.
 * InventorySync, a custom class for synchronizing an Inventory across multiplayer. When slots are locally changed, slot data is synchronized to the server and then "everyone else" using a MultiplayerRequest.
+
+# Inventory Change Workflow - Moving inventory items (left click on hotbar)
+
+On the client:
+* InventorySlotViewer emits 'clicked' signal
+* ==> HotbarViewer._on_slot_clicked
+* ==> InventoryHud._on_slot_clicked
+* calls InventoryHud_on_slot_left_click
+* calls my_inventory.swap_with_cursor_slot, then calls my_inventory.notify_changed(Inventory.ChangedFrom.LOCAL) to seal the deal
+* I need to refactor Inventory.notify_changed, I can return early if this function emits all_slots_changed.
+* Inventory emits 'slots_changed' signal with LOCAL
+* ==> HotbarViewer updates the specific slot locally
+* in parallel ==> InventorySync._on_slots_changed responds only to LOCAL changes
+* calls slots_sync.request on the client
+* slots_sync emits approved on the server and "everyone else"
+
+On the server and "everyone else" (all other clients that aren't the originating client)
+* ==> InventorySync._on_slots_sync_approved() deserializes the stuff then marks specific slots changed with InventorySlot.mark_changed()
+* calls Inventory.notify_changed(REMOTE)
+* Inventory emits 'slots_changed' signal with REMOTE
+* ==> HotbarViewer updates the specific slot locally
+* sets InventorySlotViewer.item
+* the end!
