@@ -1,4 +1,7 @@
 Time to document my release process.
+* Configure export templates
+* Edit versions.json with the latest version number (please increment!)
+* run make_release.bat
 
 # Export Templates
 
